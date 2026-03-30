@@ -2,9 +2,43 @@
 	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
-	// color-scheme: light dark;
 	color: rgba(0, 0, 0, 0.87);
 	background-color: #ffffff;
+
+	--nav-bg: #ffffff;
+	--tabs-container-bg: #ffffff;
+	--tabs-bg: #f5f7fc;
+	--tabs-hover-bg: rgb(223, 229, 248);
+	--tabs-active-bg: rgb(223, 229, 248);
+	--tabs-text: #0b101a;
+	--tabs-active-text: #0b101a;
+
+	/* Navigation Variables */
+	--nav-btn-bg: #e7e9ec66;
+	--nav-btn-text: #0b101a;
+	--nav-btn-active-bg: #000000;
+	--nav-btn-active-text: #ffffff;
+	--nav-btn-icon-active: #0974fb;
+
+	/* Profile Variables */
+	--profile-btn-bg: rgba(255, 255, 255, 0.04);
+	--profile-btn-border: #ffffff;
+	--profile-badge-bg: #fe303b;
+	--profile-badge-border: #ffffff;
+
+	/* Theme Toggle Variables */
+	--theme-toggle-border: rgba(95, 104, 119, 0.1);
+	--theme-toggle-bg: rgba(231, 233, 236, 0.4);
+	--theme-toggle-dark-bg: rgba(40, 44, 52, 0.6);
+	--theme-toggle-thumb-bg: #ffffff;
+	--theme-toggle-thumb-shadow: rgba(0, 0, 0, 0.15);
+	--theme-toggle-dark-thumb-bg: #1a1a1a;
+	--theme-toggle-dark-thumb-shadow: rgba(0, 0, 0, 0.4);
+	--theme-toggle-dark-moon: #3b8df5;
+	--theme-toggle-dark-sun: rgba(255, 255, 255, 0.2);
+	--theme-toggle-light-sun: #f59e0b;
+	--theme-toggle-light-moon: rgba(0, 0, 0, 0.2);
+
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
@@ -16,6 +50,7 @@ a {
 	color: #646cff;
 	text-decoration: inherit;
 }
+
 a:hover {
 	color: #535bf2;
 }
@@ -53,19 +88,82 @@ button {
 	cursor: pointer;
 	transition: border-color 0.25s;
 }
+
 button:hover {
 	border-color: #646cff;
 }
 
-// @media (prefers-color-scheme: light) {
-// 	:root {
-// 		color: #213547;
-// 		background-color: #ffffff;
-// 	}
-// 	a:hover {
-// 		color: #747bff;
-// 	}
-// 	button {
-// 		background-color: #f9f9f9;
-// 	}
-// }
+html[data-theme="dark"],
+body.dark-theme {
+	background-color: #0b101a !important;
+	--nav-bg: #0b101a;
+	color: #ffffff;
+	display: block;
+	min-height: 100vh;
+
+	--tabs-container-bg: #0b101a;
+	--tabs-bg: #1e293b;
+	--tabs-hover-bg: rgb(223, 229, 248);
+	--tabs-active-bg: rgb(223, 229, 248);
+	--tabs-text: #94a3b8;
+	--tabs-active-text: #0b101a;
+
+	/* Navigation Variables */
+	--nav-btn-bg: rgba(40, 44, 52, 0.6);
+	--nav-btn-text: #ffffff;
+	--nav-btn-active-bg: #1a1a1a;
+
+	/* Profile Variables */
+	--profile-btn-bg: rgba(40, 44, 52, 0.4);
+	--profile-btn-border: rgba(255, 255, 255, 0.1);
+	--profile-badge-border: #111827;
+
+	/* Theme Toggle Variables */
+	--theme-toggle-border: rgba(255, 255, 255, 0.1);
+	--theme-toggle-bg: rgba(231, 233, 236, 0.2);
+	--theme-toggle-dark-bg: rgba(40, 44, 52, 0.8);
+
+	#root {
+		background-color: #0b101a !important;
+		min-height: 100vh;
+	}
+
+	&::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: #0b101a;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: #1e293b;
+		border: 2px solid #0b101a;
+		border-radius: 10px;
+
+		&:hover {
+			background: #334155;
+		}
+	}
+
+	a {
+		color: #828cff;
+
+		&:hover {
+			color: #929bff;
+		}
+	}
+
+	button {
+		background-color: #1e293b;
+		color: #ffffff !important;
+	}
+
+	input,
+	select {
+		background-color: #1e293b;
+		color: #ffffff;
+		border-color: rgba(255, 255, 255, 0.1);
+	}
+}

@@ -135,3 +135,33 @@ canvas {
 		}
 	}
 }
+
+body.dark-theme {
+	.canvas-wrapper {
+		background: none;
+		background-color: #0b101a !important;
+		&::before {
+			background: linear-gradient(to bottom, #0b101a, transparent 5%),
+				linear-gradient(to top, #0b101a, transparent 10%),
+				linear-gradient(to left, #0b101a, transparent 10%),
+				linear-gradient(to right, #0b101a, transparent 10%) !important;
+		}
+	}
+
+	.canvas-controls {
+		.control-btn {
+			background-color: #1e293b;
+			border-color: rgba(255, 255, 255, 0.1);
+			span {
+				color: #e2e8f0;
+			}
+			&:hover {
+				background-color: #334155;
+				border-color: rgba(255, 255, 255, 0.2);
+			}
+			&:active {
+				background-color: #475569;
+			}
+		}
+	}
+}

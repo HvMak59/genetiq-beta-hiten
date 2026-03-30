@@ -1,10 +1,10 @@
 import styles from "./SystemDetailWidget.module.scss";
 import Report from "@assets/SystemDetailWidget/Report.svg?react";
-import { systemDetailMockData } from "./helpers/systemDetailMockData";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/App/Redux/store";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface SystemDetailWidgetProps {
 	category: string;
@@ -13,6 +13,7 @@ interface SystemDetailWidgetProps {
 export const SystemDetailWidget: React.FC<SystemDetailWidgetProps> = ({
 	category,
 }) => {
+	const { t } = useLanguage();
 	const [detail, setDetail] = useState({
 		title: "",
 		description: "No details available.",
@@ -21,12 +22,15 @@ export const SystemDetailWidget: React.FC<SystemDetailWidgetProps> = ({
 	const selectedCategory = useSelector(
 		(state: RootState) => state.category.selectedCategory,
 	);
+
 	useEffect(() => {
-		console.log(category);
 		if (category !== "total") {
-			setDetail(systemDetailMockData[0]);
+			setDetail({
+				title: t("common.cardiovascularSystem"),
+				description: t("common.cardiovascularSystemDesc"),
+			});
 		}
-	}, [category]);
+	}, [category, t]);
 
 	const ViewReport = () => {
 		navigate(`/dashboard/${selectedCategory}`);
@@ -34,7 +38,6 @@ export const SystemDetailWidget: React.FC<SystemDetailWidgetProps> = ({
 	return (
 		<div
 			className={`${styles["SystemDetailWidget-container"]} ${category === "total" && styles["SystemDetailWidget-container-hidden"]}`}
-			// onAnimationStart={handleAnimationStart}
 		>
 			<div className={styles["SystemDetailWidget-head"]}>
 				<h3 className={styles["SystemDetailWidget-title"]}>{detail.title}</h3>
@@ -43,7 +46,7 @@ export const SystemDetailWidget: React.FC<SystemDetailWidgetProps> = ({
 						className={styles["SystemDetailWidget-report-text"]}
 						onClick={ViewReport}
 					>
-						View report
+						{t("common.viewReport")}
 						<Report />
 					</button>
 				</div>

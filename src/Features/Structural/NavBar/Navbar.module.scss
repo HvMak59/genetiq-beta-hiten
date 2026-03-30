@@ -1,19 +1,36 @@
 .navbar-container {
 	display: flex;
 	justify-content: space-between;
-	padding: 10px 20px;
+	padding: 10px 16px;
+	gap: 16px;
 	width: 100%; /* Stretch to full width of the container */
 	box-sizing: border-box; /* Ensure padding doesn't cause overflow */
+	position: sticky;
+	top: 0;
+	z-index: 9999;
+	background: var(--nav-bg, #ffffff); /* Use a variable or fallback */
 	align-items: center;
 
 	.logo-wrapper {
+		flex-shrink: 0;
 		svg {
 			width: 150px;
 			height: 38px;
+
+			path[fill="#0E2E51"] {
+				transition: fill 0.3s ease;
+			}
+		}
+	}
+
+	:global(html[data-theme="dark"]) & {
+		.logo-wrapper svg path[fill="#0E2E51"] {
+			fill: #ffffff;
 		}
 	}
 	.actions-container {
 		display: flex;
-		gap: 8px;
+		gap: 6px;
+		flex-shrink: 0;
 	}
 }

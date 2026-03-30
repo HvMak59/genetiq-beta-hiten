@@ -6,11 +6,11 @@ import { PlanAggregate } from "./Components/PlanAggregate/PlanAggregate";
 import { PlanSection } from "./helpers/planMockData";
 
 interface PlanWidgetProps {
-	backgroundColor: string;
+	backgroundColor?: string;
 	planData: PlanSection[];
 }
 
-export const PlanWidget = ({ backgroundColor, planData }: PlanWidgetProps) => {
+export const PlanWidget = ({ backgroundColor = "", planData }: PlanWidgetProps) => {
 	const [activeTab, setActiveTab] = useState(planData[0].title);
 	const [transitioning, setTransitioning] = useState(false);
 

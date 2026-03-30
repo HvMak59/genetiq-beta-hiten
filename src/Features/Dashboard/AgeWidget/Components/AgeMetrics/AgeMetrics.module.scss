@@ -83,6 +83,7 @@
 	opacity: 60%;
 }
 
+
 .AgeMetrics-icon-container {
 	display: flex;
 	justify-content: center;
@@ -93,4 +94,28 @@
 	gap: 8px;
 	border-radius: 24px;
 	background-color: #ffffff;
+}
+
+:global(body.dark-theme) {
+	.AgeMetrics-content,
+	.AgeMetrics-content-rotated {
+		color: #f1f5f9;
+	}
+
+	.AgeMetrics-content-units {
+		color: #cbd5e1;
+	}
+
+	.AgeMetrics-icon-container {
+		background-color: #334155;
+
+		svg path {
+			fill: #f1f5f9;
+		}
+	}
+
+	.AgeMetrics-shape,
+	.AgeMetrics-shape-rotated {
+		filter: brightness(0.8) contrast(1.2);
+	}
 }

@@ -128,3 +128,25 @@
 	height: 33px;
 	border-radius: 100%;
 }
+
+:global(body.dark-theme) {
+	.RiskHeader-layout-title-p {
+		color: #f1f5f9;
+	}
+	.RiskHeader-category-val-p {
+		color: #cbd5e1;
+	}
+	.RiskHeader-category-p {
+		color: #94a3b8;
+	}
+	.RiskHeader-wrapper {
+		background-color: rgba(255, 255, 255, 0.05);
+		border-color: rgba(255, 255, 255, 0.1);
+	}
+	.breadcrumb-sub-item {
+		color: #94a3b8;
+	}
+	.RiskHeader-description-p {
+		color: #cbd5e1;
+	}
+}

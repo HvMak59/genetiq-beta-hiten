@@ -62,3 +62,9 @@
 	flex-direction: column;
 	gap: 16px;
 }
+
+:global(body.dark-theme) {
+	.PlanTable-group-header h3 {
+		color: #94a3b8;
+	}
+}

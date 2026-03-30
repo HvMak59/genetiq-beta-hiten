@@ -13,10 +13,13 @@ interface ReasonsTableProps {
 	symptoms?: Symptoms;
 }
 
+import { useLanguage } from "@/App/I18n/LanguageContext";
+
 export const ReasonsTable: React.FC<ReasonsTableProps> = ({
 	reasons,
 	symptoms,
 }) => {
+	const { t, tItem } = useLanguage();
 	const [isShowMore, setIsShowMore] = useState(false);
 
 	const reasonsToShow = isShowMore ? reasons : reasons.slice(0, 3);
@@ -26,14 +29,16 @@ export const ReasonsTable: React.FC<ReasonsTableProps> = ({
 			<div className={styles["ReasonsTable-head"]}>
 				<div className={styles["header"]}>
 					<div className={styles["ReasonsTable-title"]}>
-						How we know this <span>8</span>
+						{t("common.howWeKnowThis")} <span>{reasons.length}</span>
 					</div>
 					<div
 						className={styles["ReasonsTable-more"]}
 						onClick={() => setIsShowMore((prev) => !prev)}
 					>
 						<p className={styles["ReasonsTable-more-text"]}>
-							{isShowMore ? "Show less" : `Show ${reasons.length - 3} more`}
+							{isShowMore
+								? t("common.showLess")
+								: `${t("common.showMore")} (${reasons.length - 3})`}
 						</p>
 						<div className={styles["ReasonsTable-chevron-container"]}>
 							<Chevron
@@ -45,7 +50,7 @@ export const ReasonsTable: React.FC<ReasonsTableProps> = ({
 					</div>
 				</div>
 				<div className={styles["ReasonsTable-desc"]}>
-					{symptoms?.description}
+					{tItem(symptoms?.description || "")}
 				</div>
 			</div>
 			<div className={styles["ReasonsTable-table"]}>
@@ -56,3 +61,4 @@ export const ReasonsTable: React.FC<ReasonsTableProps> = ({
 		</div>
 	);
 };
+

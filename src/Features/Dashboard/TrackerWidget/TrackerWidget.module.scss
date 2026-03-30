@@ -87,3 +87,15 @@
 .TrackerWidget-progressbar {
 	width: 240px;
 }
+
+:global(body.dark-theme) {
+	.TrackerWidget-container {
+		background: linear-gradient(90deg, #1e293b 0.19%, #334155 64.56%);
+	}
+	.TrackerWidget-text {
+		color: #94a3b8;
+	}
+	.TrackerWidget-text-highlight {
+		color: #f1f5f9;
+	}
+}

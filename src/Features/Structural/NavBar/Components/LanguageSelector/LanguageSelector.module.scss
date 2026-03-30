@@ -1,0 +1,117 @@
+.LanguageSelector {
+	position: relative;
+	display: flex;
+	padding: 0 16px;
+	justify-content: center;
+	align-items: center;
+	height: 40px;
+	cursor: pointer;
+	border-radius: 99px;
+	border: 1px solid rgba(95, 104, 119, 0.1);
+	background: rgba(231, 233, 236, 0.4);
+	backdrop-filter: blur(1px);
+	min-width: 120px;
+
+	.selector-trigger {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		color: inherit;
+		font-family: inherit;
+
+		.icon {
+			display: flex;
+			padding: 4px;
+			justify-content: center;
+			align-items: center;
+			background: rgba(231, 233, 236, 0.1);
+			border: none;
+			margin-right: 8px;
+			color: inherit;
+		}
+
+		span {
+			line-height: 16px;
+			font-size: 14px;
+			font-weight: 500;
+			margin: 0;
+			flex: 1;
+			text-align: left;
+		}
+
+		.chevron {
+			transition: transform 0.2s ease;
+			&.open {
+				transform: rotate(180deg);
+			}
+		}
+	}
+
+	.dropdown-menu {
+		position: absolute;
+		top: calc(100% + 8px);
+		left: 0;
+		width: 100%;
+		background: rgba(255, 255, 255, 0.95);
+		border: 1px solid rgba(95, 104, 119, 0.1);
+		border-radius: 12px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		overflow: hidden;
+		z-index: 20000;
+		backdrop-filter: blur(8px);
+
+		.dropdown-item {
+			width: 100%;
+			padding: 10px 16px;
+			border: none;
+			background: none;
+			cursor: pointer;
+			text-align: left;
+			font-size: 14px;
+			font-weight: 500;
+			color: #333;
+			transition: background 0.2s ease;
+
+			&:hover {
+				background: rgba(0, 0, 0, 0.05);
+			}
+
+			&.active {
+				color: #2563eb;
+				background: rgba(37, 99, 235, 0.05);
+			}
+		}
+	}
+}
+
+:global(body.dark-theme) {
+	.LanguageSelector {
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(40, 44, 52, 0.4);
+		color: #ffffff;
+
+		.selector-trigger .icon {
+			background: transparent;
+		}
+
+		.dropdown-menu {
+			background: rgba(30, 41, 59, 0.95);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			
+			.dropdown-item {
+				color: #cbd5e1;
+				&:hover {
+					background: rgba(255, 255, 255, 0.05);
+				}
+				&.active {
+					color: #60a5fa;
+					background: rgba(96, 165, 250, 0.1);
+				}
+			}
+		}
+	}
+}

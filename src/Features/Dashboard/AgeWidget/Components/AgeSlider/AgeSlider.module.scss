@@ -55,12 +55,10 @@
 	inset: 0;
 	border-radius: 24px;
 	padding: 1px;
-	background: linear-gradient(
-		270deg,
-		#ff7bd2 6.69%,
-		#0974fb 49.8%,
-		#5ccdff 100%
-	);
+	background: linear-gradient(270deg,
+			#ff7bd2 6.69%,
+			#0974fb 49.8%,
+			#5ccdff 100%);
 	-webkit-mask:
 		linear-gradient(white, white) content-box,
 		linear-gradient(white, white);
@@ -96,13 +94,16 @@
 		width: 0%;
 		opacity: 0;
 	}
+
 	60% {
 		width: calc(var(--chronoAgePercentage) + 3%);
 		opacity: 1;
 	}
+
 	80% {
 		width: calc(var(--chronoAgePercentage) - 1%);
 	}
+
 	100% {
 		width: var(--chronoAgePercentage);
 	}
@@ -170,6 +171,7 @@
 	&-median {
 		opacity: 1;
 	}
+
 	&:first-child {
 		opacity: 0.6;
 	}
@@ -181,4 +183,22 @@
 
 .AgeSlider-axis-label:nth-child(2n) {
 	display: none;
+}
+
+:global(body.dark-theme) {
+	.AgeSlider-title {
+		color: #f1f5f9;
+	}
+
+	.AgeSlider-bar-wrapper {
+		background: rgba(255, 255, 255, 0.05) !important;
+	}
+
+	.AgeSlider-axis-label {
+		color: #94a3b8 !important;
+	}
+
+	.AgeSlider-horizontal-line {
+		background: #334155 !important;
+	}
 }

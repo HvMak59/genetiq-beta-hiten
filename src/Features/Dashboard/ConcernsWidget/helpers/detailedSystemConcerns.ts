@@ -15,6 +15,7 @@ import {
 export interface Detail {
 	id: number;
 	title: string;
+	titleId?: string;
 	factors: string[];
 	reasons: Reason[];
 	symptoms?: Symptoms;
@@ -22,27 +23,35 @@ export interface Detail {
 	status: "High" | "Medium" | "Low";
 	frame?: string;
 	description?: string[];
+	descriptionIds?: string[];
 }
 
 export interface Reason {
 	id: number;
 	title: string;
+	titleId?: string;
 	icon: string;
 	test: string;
+	testId?: string;
 	level: { type: "progress"; src: number } | { type: "image"; src: string };
 	value: string;
 	unit: string;
 	statusText: string;
+	statusTextId?: string;
 	status: "High" | "Medium" | "Low";
 	description: string;
+	descriptionId?: string;
 	date: string;
 }
 
 export interface Symptoms {
 	id: number;
 	description: string;
+	descriptionId?: string;
 	symptomsList: string[];
+	symptomsListIds?: string[];
 }
+
 
 export interface SystemConcerns {
 	id: number;

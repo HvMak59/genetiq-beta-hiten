@@ -57,3 +57,13 @@
 .animate-slider {
 	animation: slide-slider 1s ease-out forwards;
 }
+
+:global(body.dark-theme) {
+	.ProgressBar-container {
+		background-color: #1e293b;
+	}
+	.ProgressBar-slider {
+		background-color: #f1f5f9;
+		box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.5);
+	}
+}

@@ -1,8 +1,9 @@
 .ManageData {
 	display: flex;
-	padding: 8px 16px;
+	padding: 0 16px;
 	justify-content: center;
 	align-items: center;
+	height: 40px;
 	cursor: pointer;
 	border-radius: 99px;
 	border: 1px solid rgba(95, 104, 119, 0.1);
@@ -26,5 +27,16 @@
 		background: rgba(231, 233, 236, 0.1);
 		border: none;
 		margin-right: 6px;
+	}
+}
+
+:global(body.dark-theme) {
+	.ManageData {
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(40, 44, 52, 0.4);
+		color: #ffffff;
+		.icon-button {
+			background: rgba(255, 255, 255, 0.1);
+		}
 	}
 }

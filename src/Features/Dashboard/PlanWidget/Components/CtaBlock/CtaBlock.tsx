@@ -4,13 +4,39 @@ import styles from "./CtaBlock.module.scss";
 import { Supplements } from "../../helpers/planMockData";
 import React, { useState } from "react";
 import person from "@assets/PlanWidget/person.png";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 export const CtaBlock = ({ cta }: { cta: Supplements }) => {
+	const { t, tItem } = useLanguage();
+
 	const [activeType, setActiveType] = useState(cta.types[0].name);
 
 	const activeSupplements = cta.types.find((el) => el.name === activeType);
 
-	console.log(activeSupplements);
+	const getTranslatedName = (name: string) => {
+		const map: Record<string, string> = {
+			Cardiovascular: t("common.cardiovascular"),
+			Digestive: t("common.digestive"),
+			"My personal formula": t("common.myPersonalFormula"),
+			"Heart Rhythm Support": t("common.heartRhythmSupport"),
+			"Brain Health": t("common.brainHealth"),
+			"Heart Health": t("common.heartHealth"),
+			"Hypertension Support": t("common.hypertensionSupport"),
+			"Cardiac Support": t("common.cardiacSupport"),
+		};
+		return map[name] || name;
+	};
+
+	const getTranslatedSupplement = (name: string) => {
+		const map: Record<string, string> = {
+			Vitamins: t("common.vitamins"),
+			Minerals: t("common.minerals"),
+			"amino acid": t("common.aminoAcid"),
+			antixidants: t("common.antioxidants"),
+			Antioxidants: t("common.antioxidants"),
+		};
+		return map[name] || name;
+	};
 
 	return (
 		<div className={styles["CtaBlock-container"]}>
@@ -19,16 +45,17 @@ export const CtaBlock = ({ cta }: { cta: Supplements }) => {
 					<div className={styles["CtaBlock-bottle-container"]}>
 						<BottleIcon />
 					</div>
-					<div className={styles["CtaBlock-more"]}>View more</div>
+					<div className={styles["CtaBlock-more"]}>{t("common.viewMore")}</div>
 				</div>
-				<div className={styles["CtaBlock-title"]}>{cta.title}</div>
+				<div className={styles["CtaBlock-title"]}>{tItem(cta.title)}</div>
 				<ul className={styles["CtaBlock-list"]}>
-					{cta.types.map((el) => (
+					{cta.types.map((el, idx) => (
 						<li
+							key={idx}
 							className={`${styles["CtaBlock-list-item"]} ${el.name === activeType && styles["CtaBlock-list-item-active"]}`}
 							onClick={() => setActiveType(el.name)}
 						>
-							{el.name}
+							{getTranslatedName(el.name)}
 						</li>
 					))}
 				</ul>
@@ -37,10 +64,10 @@ export const CtaBlock = ({ cta }: { cta: Supplements }) => {
 				<div className={styles["CtaBlock-content"]}>
 					<div className={styles["CtaBlock-text"]}>
 						<div className={styles["CtaBlock-right-head"]}>
-							What is this for?
+							{t("common.whatIsThisFor")}
 						</div>
 						<div className={styles["CtaBlock-description"]}>
-							{cta.description}
+							{tItem(cta.description)}
 						</div>
 					</div>
 					<div className={styles["CtaBlock-box"]}>
@@ -59,7 +86,7 @@ export const CtaBlock = ({ cta }: { cta: Supplements }) => {
 												{`${supplement.amount} `}
 											</span>
 											<span className={styles["CtaBlock-name"]}>
-												{supplement.supplement}
+												{getTranslatedSupplement(supplement.supplement)}
 											</span>
 											{index < activeSupplements.supplements.length - 1 && (
 												<span className={styles["CtaBlock-coma"]}>{", "}</span>

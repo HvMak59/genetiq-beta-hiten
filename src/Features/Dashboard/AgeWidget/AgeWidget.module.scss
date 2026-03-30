@@ -42,3 +42,12 @@
 	mask-composite: exclude;
 	-webkit-mask-composite: destination-out;
 }
+
+:global(body.dark-theme) {
+	.AgeWidget-container {
+		background: linear-gradient(172deg, rgba(30, 41, 59, 0.7) 10.15%, rgba(15, 23, 42, 0) 82.07%);
+		&::after {
+			background: linear-gradient(90deg, #334155 0%, rgba(51, 65, 85, 0) 100%);
+		}
+	}
+}

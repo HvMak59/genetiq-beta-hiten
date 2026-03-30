@@ -6,23 +6,27 @@ interface SymptomsProps {
 	symptomList?: string[];
 }
 
+import { useLanguage } from "@/App/I18n/LanguageContext";
+
 export const Symptoms: React.FC<SymptomsProps> = ({
 	description,
 	symptomList,
 }) => {
+	const { t, tItem } = useLanguage();
 	return (
 		<div className={styles["Symptoms-wrapper"]}>
 			<div className={styles["Symptoms-header-wrapper"]}>
-				<div className={styles["Symptoms-header-title"]}>Symptoms</div>
-				<div className={styles["Symptoms-header-desc"]}>{description}</div>
+				<div className={styles["Symptoms-header-title"]}>{t("common.symptoms")}</div>
+				<div className={styles["Symptoms-header-desc"]}>{tItem(description || "")}</div>
 			</div>
 			<div className={styles["Symptoms-list"]}>
-				{symptomList?.map((symptom) => (
-					<div key={symptom} className={styles["Symptoms-list-item"]}>
-						{symptom}
+				{symptomList?.map((symptom, idx) => (
+					<div key={`${symptom}-${idx}`} className={styles["Symptoms-list-item"]}>
+						{tItem(symptom)}
 					</div>
 				))}
 			</div>
 		</div>
 	);
 };
+

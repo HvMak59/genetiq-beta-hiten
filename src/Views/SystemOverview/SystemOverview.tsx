@@ -15,8 +15,20 @@ import { concernsMockData } from "@/Features/Dashboard/ConcernsWidget/helpers/co
 import Slope from "@assets/ConcernsWidget/Slope.svg?react";
 import GoalsProgressMenu from "@/Features/Risk/GoalProgressMenu/GoalProgressMenu";
 
+import { useLanguage } from "@/App/I18n/LanguageContext";
+
+function toTitleCase(str: string): string {
+	return str
+		.split(" ")
+		.map(
+			(word) => word.charAt(0).toUpperCase() + word.substring(1).toLowerCase(),
+		)
+		.join(" ");
+}
+
 const SystemOverview = () => {
 	const { systemName } = useParams();
+	const { t } = useLanguage();
 
 	return (
 		<div className={styles["SystemOverview-layout"]}>
@@ -31,14 +43,14 @@ const SystemOverview = () => {
 								<Link to='/dashboard' className={styles["SystemOverview-back"]}>
 									<Home /> /
 								</Link>
-								System Report
+								{t("common.systemReport")}
 							</div>
 							<div className={styles["SystemOverview-system"]}>
 								<div className={styles["SystemOverview-icon-container"]}>
 									<Heart />
 								</div>
 								<h1 className={styles["SystemOverview-title"]}>
-									{systemName} System Report
+									{toTitleCase(systemName || "")} {t("common.systemReport")}
 								</h1>
 							</div>
 						</div>
@@ -49,13 +61,11 @@ const SystemOverview = () => {
 							<div className={styles["SystemOverview-widget-head"]}>
 								<div className={styles["SystemOverview-widget-title-wrapper"]}>
 									<h4 className={styles["SystemOverview-widget-title"]}>
-										Key areas of concern
+										{t("common.keyAreasOfConcern")}
 									</h4>
 								</div>
 								<p className={styles["SystemOverview-widget-desc"]}>
-									Based on the provided data and individual disease
-									recommendations, the patient is at risk for several
-									cardiovascular conditions, including:
+									{t("common.keyAreasOfConcernDesc")}
 								</p>
 							</div>
 							<div className={styles["SystemOverview-concern-cards"]}>
@@ -71,7 +81,7 @@ const SystemOverview = () => {
 						<div className={styles["SystemOverview-widgets-container"]}>
 							<div className={styles["SystemOverview-tab-container"]}>
 								<div className={styles["SystemOverview-tab"]}>
-									Health insights
+									{t("common.healthInsights")}
 								</div>
 								<Slope className={styles["SystemOverview-slope"]} />
 							</div>
@@ -82,14 +92,12 @@ const SystemOverview = () => {
 											className={styles["SystemOverview-widget-title-wrapper"]}
 										>
 											<h4 className={styles["SystemOverview-widget-title"]}>
-												Test results
+												{t("common.testResults")}
 											</h4>
 											<div className={styles["SystemOverview-counter"]}>8</div>
 										</div>
 										<p className={styles["SystemOverview-widget-desc"]}>
-											The primary concerns are elevated LDL cholesterol levels,
-											slightly below optimal HDL cholesterol, and the need for
-											improved cardiovascular fitness and stress management.
+											{t("common.testResultsDesc")}
 										</p>
 									</div>
 									<ReasonsTable
@@ -104,14 +112,12 @@ const SystemOverview = () => {
 											className={styles["SystemOverview-widget-title-wrapper"]}
 										>
 											<h4 className={styles["SystemOverview-widget-title"]}>
-												What you can do
+												{t("common.whatYouCanDo")}
 											</h4>
 											<div className={styles["SystemOverview-counter"]}>8</div>
 										</div>
 										<p className={styles["SystemOverview-widget-desc"]}>
-											The following comprehensive action plan combines lifestyle
-											changes, monitoring strategies, and supplement
-											recommendations to support overall cardiovascular health.
+											{t("common.comprehensiveActionPlanDesc")}
 										</p>
 									</div>
 									<PlanWidget
@@ -122,6 +128,7 @@ const SystemOverview = () => {
 							</div>
 						</div>
 					</div>
+
 					<div className={styles["SystemOverview-dt-container"]}>
 						<GoalsProgressMenu />
 						<div className={styles["SystemOverview-model"]}>

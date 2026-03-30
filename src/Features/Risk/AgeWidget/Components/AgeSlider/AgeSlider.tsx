@@ -1,6 +1,7 @@
 import Thumb from "@assets/AgeWidget/Thumb.svg?react";
 import Circle from "@assets/AgeWidget/Circle.svg?react";
 import styles from "./AgeSlider.module.scss";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface AgeSliderProps {
 	ageData: {
@@ -10,6 +11,7 @@ interface AgeSliderProps {
 }
 
 export const AgeSlider: React.FC<AgeSliderProps> = ({ ageData }) => {
+	const { t } = useLanguage();
 	const minAge = Math.min(ageData.biologicalAge, ageData.chronoAge);
 	const maxAge = Math.max(ageData.biologicalAge, ageData.chronoAge);
 	const rangeStart = Math.min(ageData.biologicalAge, ageData.chronoAge) - 1;
@@ -26,7 +28,8 @@ export const AgeSlider: React.FC<AgeSliderProps> = ({ ageData }) => {
 
 	return (
 		<div className={styles["AgeSlider-container"]}>
-			<div className={styles["AgeSlider-title"]}>You</div>
+			<div className={styles["AgeSlider-title"]}>{t("common.you")}</div>
+
 			<div className={styles["AgeSlider-bar-wrapper"]}>
 				<div className={styles["AgeSlider-bar"]}>
 					<Circle className={styles["AgeSlider-circle-start"]} />

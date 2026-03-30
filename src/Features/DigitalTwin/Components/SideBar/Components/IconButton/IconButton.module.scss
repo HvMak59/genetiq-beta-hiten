@@ -43,3 +43,35 @@
 .icon-button:hover:not(.disabled) svg path {
 	fill: #0974fb;
 }
+
+:global(body.dark-theme) {
+	.icon-button {
+		background-color: #1e293b !important;
+		border-color: rgba(255, 255, 255, 0.1) !important;
+
+		svg path {
+			fill: #cbd5e1;
+		}
+
+		&.active {
+			background: linear-gradient(100deg, #3b8df5 0%, #0059db 100%) !important;
+		}
+
+		&.disabled {
+			background: #111827 !important;
+			svg path {
+				fill: #4b5563;
+			}
+			&:hover svg path {
+				fill: #4b5563 !important;
+			}
+		}
+
+		&:hover:not(.disabled) {
+			background-color: #334155 !important;
+			svg path {
+				fill: #93c5fd;
+			}
+		}
+	}
+}

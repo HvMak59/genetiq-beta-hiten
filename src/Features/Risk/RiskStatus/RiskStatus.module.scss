@@ -30,3 +30,14 @@
 		}
 	}
 }
+
+:global(body.dark-theme) {
+	.RiskStatus-wrapper {
+		.text {
+			color: #cbd5e1;
+			span {
+				color: #f87171; // Red for high concern
+			}
+		}
+	}
+}

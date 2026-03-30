@@ -1,8 +1,10 @@
 import { ProgressBar } from "./Components/ProgressBar/ProgressBar";
 import styles from "./TrackerWidget.module.scss";
 import Logo from "@assets/TrackerWidget/logo.svg?react";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 export const TrackerWidget = () => {
+	const { t } = useLanguage();
 	return (
 		<div className={styles["TrackerWidget-container"]}>
 			<div className={styles["TrackerWidget-Head"]}>
@@ -10,16 +12,18 @@ export const TrackerWidget = () => {
 					<Logo className={styles["TrackerWidget-icon"]} />
 				</div>
 				<p className={styles["TrackerWidget-text"]}>
-					Stay tuned. We are checking your{" "}
+					{t("common.stayTuned")}{" "}
 					<span className={styles["TrackerWidget-text-highlight"]}>
-						Cholesterol
+						{t("common.cholesterol")}
 					</span>
 				</p>
 			</div>
 			<ProgressBar progress={31} />
 			<p className={styles["TrackerWidget-text"]}>
-				results expected in{" "}
-				<span className={styles["TrackerWidget-text-highlight"]}>3 days</span>
+				{t("common.resultsExpectedIn")}{" "}
+				<span className={styles["TrackerWidget-text-highlight"]}>
+					3 {t("common.days")}
+				</span>
 			</p>
 		</div>
 	);

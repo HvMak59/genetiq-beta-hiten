@@ -1,15 +1,11 @@
 import { useState } from "react";
 import styles from "./Dropdown.module.scss";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface DropdownOption {
-	label: string;
+	labelKey: string;
 	value: "total" | "cardio";
 }
-
-const options: DropdownOption[] = [
-	{ label: "Total Health", value: "total" },
-	{ label: "Cardiovascular", value: "cardio" },
-];
 
 interface DropdownProps {
 	value: "total" | "cardio";
@@ -24,7 +20,13 @@ interface DropdownProps {
 }
 
 const Dropdown = ({ value, onChange, onModelChange }: DropdownProps) => {
+	const { t } = useLanguage();
 	const [isOpen, setIsOpen] = useState(false);
+
+	const options: DropdownOption[] = [
+		{ labelKey: "common.totalHealth", value: "total" },
+		{ labelKey: "common.cardiovascular", value: "cardio" },
+	];
 
 	const selected =
 		options.find((option) => option.value === value) || options[0];
@@ -71,7 +73,7 @@ const Dropdown = ({ value, onChange, onModelChange }: DropdownProps) => {
 					<div
 						className={`${styles.label} ${value === "cardio" ? styles.activeLabel : ""}`}
 					>
-						{selected.label}
+						{t(selected.labelKey)}
 					</div>
 					<div className={styles.divider} />
 					<svg
@@ -99,7 +101,7 @@ const Dropdown = ({ value, onChange, onModelChange }: DropdownProps) => {
 							onClick={() => handleSelect(option)}
 							type='button'
 						>
-							{option.label}
+							{t(option.labelKey)}
 						</button>
 					))}
 				</div>

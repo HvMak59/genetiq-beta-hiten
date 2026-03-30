@@ -34,3 +34,17 @@
 		#ffffff 100%
 	);
 }
+
+:global(body.dark-theme) {
+	.PlanWidget-wrapper {
+		background-color: transparent !important;
+		&-blue {
+			.PlanWidget-content {
+				background: #1e293b !important;
+			}
+		}
+	}
+	.PlanWidget-content {
+		background: linear-gradient(293.02deg, rgba(30, 41, 59, 0.7) 0.1%, #1e293b 100%) !important;
+	}
+}

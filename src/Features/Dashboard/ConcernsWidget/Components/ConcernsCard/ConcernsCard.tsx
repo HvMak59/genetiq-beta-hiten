@@ -4,6 +4,7 @@ import Question from "@assets/ConcernsWidget/Question.svg?react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { setCategory } from "@/App/Redux/categorySlice";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface ConcernsCardProps {
 	concern: Concern;
@@ -16,12 +17,45 @@ export const ConcernsCard: React.FC<ConcernsCardProps> = ({
 }) => {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
+	const { t } = useLanguage();
 
 	const handleClick = (concernName: string) => {
 		dispatch(setCategory("cardiovascular"));
 		setTimeout(() => {
 			navigate(`/dashboard/cardiovascular/${concernName}`);
 		}, 100);
+	};
+
+	const getTranslatedTitle = (title: string) => {
+		const map: Record<string, string> = {
+			"Atrial Fibrillation": t("risk.atrialFibrillation"),
+			Stroke: t("risk.stroke"),
+			"Coronary Artery Disease": t("risk.coronaryArteryDisease"),
+			Hypertension: t("risk.hypertension"),
+			"Chronic Kidney Disease": t("risk.chronicKidneyDisease"),
+			Obesity: t("risk.obesity"),
+			"Heart Failure": t("risk.heartFailure"),
+		};
+		return map[title] || title;
+	};
+
+	const getTranslatedStatus = (status: string) => {
+		const map: Record<string, string> = {
+			High: t("common.high"),
+			Medium: t("common.medium"),
+			Low: t("common.low"),
+		};
+		return map[status] || status;
+	};
+
+	const getTranslatedFactor = (factor: string) => {
+		const map: Record<string, string> = {
+			"High cholesterol": t("common.highCholesterol"),
+			"High Cholesterol level": t("common.highCholesterolLevel"),
+			"Other influencing factors": t("common.otherFactors"),
+			"High heart rate level": t("common.highHeartRateLevel"),
+		};
+		return map[factor] || factor;
 	};
 
 	return (
@@ -33,7 +67,7 @@ export const ConcernsCard: React.FC<ConcernsCardProps> = ({
 		>
 			<div className={styles["ConcernsCard-head"]}>
 				<div className={styles["ConcernsCard-icon-container"]}>
-					<img src={concern.icon} alt={`${concern.title} icon`} />
+					<img src={concern.icon} alt={`${getTranslatedTitle(concern.title)} icon`} />
 				</div>
 				<div
 					className={`${styles["ConcernsCard-status"]} ${
@@ -46,12 +80,14 @@ export const ConcernsCard: React.FC<ConcernsCardProps> = ({
 				>
 					<div className={styles["ConcernsCard-status-exclamation"]}>!</div>
 					<div className={styles["ConcernsCard-status-text"]}>
-						{concern.status}
+						{getTranslatedStatus(concern.status)}
 					</div>
 				</div>
 			</div>
 			<div className={styles["ConcernsCard-body"]}>
-				<div className={styles["ConcernsCard-body-title"]}>{concern.title}</div>
+				<div className={styles["ConcernsCard-body-title"]}>
+					{getTranslatedTitle(concern.title)}
+				</div>
 				<div className={styles["ConcernsCard-body-description"]}>
 					<>
 						<span
@@ -63,10 +99,14 @@ export const ConcernsCard: React.FC<ConcernsCardProps> = ({
 										: styles["ConcernsCard-highlight-green"]
 							}`}
 						>
-							{concern.factors[0]}
+							{getTranslatedFactor(concern.factors[0])}
 						</span>
 						{concern.factors.length > 1 && (
-							<span> level and other {concern.factors.length - 1} factors</span>
+							<span>
+								{" "}
+								{t("common.levelAndOther")} {concern.factors.length - 1}{" "}
+								{t("common.factors")}
+							</span>
 						)}
 					</>
 				</div>
@@ -76,4 +116,5 @@ export const ConcernsCard: React.FC<ConcernsCardProps> = ({
 			</div>
 		</div>
 	);
+
 };

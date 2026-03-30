@@ -36,8 +36,10 @@ export type Supplements = {
 };
 
 export type PlanItem = {
+	id?: string;
 	name: string;
 	description: string;
+	descriptionId?: string;
 	group?: string;
 	dosage?: string;
 	frequency?: string;
@@ -45,6 +47,7 @@ export type PlanItem = {
 	link?: string;
 	icon: string;
 };
+
 
 export const planMockData: PlanSection[] = [
 	{

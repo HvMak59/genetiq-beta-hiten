@@ -97,3 +97,35 @@
 		background-color: #f5f5f5;
 	}
 }
+
+:global(body.dark-theme) {
+	.trigger {
+		background-color: #1e293b !important;
+		border-color: rgba(255, 255, 255, 0.1) !important;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	}
+	.label {
+		color: #f1f5f9;
+	}
+	.divider {
+		background-color: rgba(255, 255, 255, 0.1);
+	}
+	.icon {
+		color: #cbd5e1;
+	}
+	.menu {
+		background-color: #1e293b;
+		border-color: rgba(255, 255, 255, 0.1);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+	}
+	.option {
+		color: #cbd5e1;
+		&:hover {
+			background-color: #334155;
+		}
+		&.activeOption {
+			color: #ffffff;
+			background-color: #3b8df5;
+		}
+	}
+}

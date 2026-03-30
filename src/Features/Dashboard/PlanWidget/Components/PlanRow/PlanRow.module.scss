@@ -5,7 +5,8 @@
 	flex-direction: row;
 	align-items: center;
 	gap: 12px;
-	padding: 0 0 12px 12px;
+	padding: 12px;
+
 	border-bottom-left-radius: 2px;
 	border-left: 1px solid rgba(240, 241, 240, 1);
 	border-bottom: 1px solid rgba(240, 241, 240, 1);
@@ -55,9 +56,10 @@
 .PlanRow-body {
 	display: flex;
 	flex-direction: column;
-	width: 100%;
+	flex: 1;
 	gap: 4px;
 }
+
 
 .PlanRow-name {
 	font-weight: 500;
@@ -187,5 +189,44 @@
 
 	&:hover {
 		transform: scale(1.025);
+	}
+}
+
+:global(body.dark-theme) {
+	.PlanRow-row {
+		background-color: #1e293b !important;
+		border-left-color: rgba(255, 255, 255, 0.1);
+		border-bottom-color: rgba(255, 255, 255, 0.1);
+		
+		&:hover {
+			background-color: #334155 !important;
+			border-color: #3b8df5;
+			&::after {
+				border-color: #3b8df5;
+			}
+		}
+
+		&::after {
+			border-color: rgba(255, 255, 255, 0.3);
+		}
+	}
+
+	.PlanRow-name {
+		color: #e2e8f0;
+	}
+
+	.PlanRow-desc {
+		color: #cbd5e1;
+	}
+
+	.PlanRow-dosage, .PlanRow-frequency {
+		border-color: rgba(255, 255, 255, 0.1);
+		background: rgba(255, 255, 255, 0.1);
+		color: #f1f5f9;
+	}
+
+	.PlanRow-why {
+		background: rgba(255, 255, 255, 0.1);
+		color: #e2e8f0;
 	}
 }

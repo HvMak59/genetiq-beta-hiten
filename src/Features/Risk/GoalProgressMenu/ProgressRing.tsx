@@ -46,9 +46,8 @@ const ProgressRing: React.FC<ProgressRingProps> = ({
 								: "url(#paint0_radial_inactive)"
 						}
 						strokeWidth='2'
-						strokeDasharray={`${(progress / 100) * 2 * Math.PI * 8} ${
-							2 * Math.PI * 8
-						}`}
+						strokeDasharray={`${(progress / 100) * 2 * Math.PI * 8} ${2 * Math.PI * 8
+							}`}
 						strokeDashoffset='0'
 					/>
 					<defs>

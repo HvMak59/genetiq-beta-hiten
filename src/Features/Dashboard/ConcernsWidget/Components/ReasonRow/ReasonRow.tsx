@@ -1,8 +1,8 @@
 import styles from "./ReasonRow.module.scss";
 import { Reason } from "../../helpers/detailedSystemConcerns";
-
 import Chevron from "@assets/ConcernWidget/Chevron.svg?react";
 import { useState } from "react";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface ReasonRowProps {
 	reason: Reason;
@@ -10,6 +10,23 @@ interface ReasonRowProps {
 
 export const ReasonRow: React.FC<ReasonRowProps> = ({ reason }) => {
 	const [isShowMore, setIsShowMore] = useState(false);
+	const { t, tItem } = useLanguage();
+
+	const getTranslatedTest = (test: string) => {
+		const map: Record<string, string> = {
+			"Blood test": t("common.bloodTest"),
+		};
+		return map[test] || test;
+	};
+
+	const getTranslatedStatusText = (statusText: string) => {
+		const map: Record<string, string> = {
+			"Above optimal": t("common.aboveOptimal"),
+			Optimal: t("common.optimal"),
+			"Below Optimal": t("common.belowOptimal"),
+		};
+		return map[statusText] || statusText;
+	};
 
 	return (
 		<div
@@ -33,7 +50,9 @@ export const ReasonRow: React.FC<ReasonRowProps> = ({ reason }) => {
 					<div className={styles["ReasonRow-icon"]}>
 						<img src={reason.icon} alt={`${reason.title} icon`} />
 					</div>
-					<div className={styles["ReasonRow-test-name"]}>{reason.test}</div>
+					<div className={styles["ReasonRow-test-name"]}>
+						{getTranslatedTest(reason.test)}
+					</div>
 				</div>
 				<div
 					className={`${
@@ -74,7 +93,7 @@ export const ReasonRow: React.FC<ReasonRowProps> = ({ reason }) => {
 									: styles["ReasonRow-status-green"]
 						}`}
 					>
-						{reason.statusText}
+						{getTranslatedStatusText(reason.statusText)}
 					</div>
 				</div>
 				<div className={styles["ReasonRow-date"]}>{reason.date}</div>
@@ -84,8 +103,9 @@ export const ReasonRow: React.FC<ReasonRowProps> = ({ reason }) => {
 					isShowMore && styles["ReasonRow-description-open"]
 				}`}
 			>
-				{reason.description}
+				{tItem(reason.description)}
 			</div>
 		</div>
 	);
 };
+

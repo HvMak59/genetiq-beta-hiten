@@ -18,6 +18,10 @@
 			.Tabs-tab {
 				background: rgb(228, 235, 248);
 			}
+
+			&.Tabs-tab-container:last-child .Tabs-tab::after {
+				background-color: rgb(228, 235, 248);
+			}
 		}
 
 		.Tabs-tab-container {
@@ -46,6 +50,7 @@
 			margin-left: 1px;
 			padding-left: 20px;
 		}
+
 		.Tabs-slope-container {
 			display: none;
 		}
@@ -61,9 +66,8 @@
 			rotate: (180deg);
 			background-color: #e4ebf9;
 			position: absolute;
-			clip-path: path(
-				"M29.65 31.2362L14.5656 7.92407C11.3686 2.98327 5.88493 0 0 0V40H45.7592C39.2507 40 33.1858 36.7006 29.65 31.2362Z"
-			);
+			clip-path: path("M29.65 31.2362L14.5656 7.92407C11.3686 2.98327 5.88493 0 0 0V40H45.7592C39.2507 40 33.1858 36.7006 29.65 31.2362Z");
+			transition: background-color 0.2s ease;
 		}
 	}
 
@@ -77,6 +81,10 @@
 				fill: rgb(223, 229, 248);
 			}
 		}
+
+		&:last-child .Tabs-tab::after {
+			background-color: rgb(223, 229, 248);
+		}
 	}
 }
 
@@ -89,6 +97,10 @@
 
 	.Tabs-tab {
 		background: #ffffff;
+	}
+
+	&.Tabs-tab-container:last-child .Tabs-tab::after {
+		background-color: #ffffff;
 	}
 }
 
@@ -120,9 +132,91 @@
 
 .Tabs-slope-container {
 	rotate: (180deg);
+
 	svg {
+		display: block;
+
 		path {
 			transition: all 0.2s ease;
+		}
+	}
+}
+
+:global(body.dark-theme) {
+	.Tabs-container {
+		background-color: transparent !important;
+
+		&-blue {
+			background-color: transparent !important;
+
+			.Tabs-tab-container:last-child .Tabs-tab::after {
+				background-color: transparent !important;
+				opacity: 0;
+			}
+
+			.active {
+				svg path {
+					fill: #1e293b !important;
+				}
+
+				.Tabs-tab {
+					background: #1e293b !important;
+				}
+
+				&.Tabs-tab-container:last-child .Tabs-tab::after {
+					background-color: #1e293b !important;
+					opacity: 1 !important;
+				}
+			}
+		}
+	}
+
+	.Tabs-tab {
+		background: #0f172a !important;
+		color: #94a3b8;
+		border-color: rgba(255, 255, 255, 0.05);
+	}
+
+	.Tabs-slope-container svg path {
+		fill: #0f172a !important;
+	}
+
+	.Tabs-tab-container {
+
+		&:last-child .Tabs-tab::after {
+			background-color: #0f172a !important;
+			opacity: 1 !important;
+		}
+
+		&:not(.active):hover {
+			.Tabs-tab {
+				background: #334155 !important;
+			}
+
+			svg path {
+				fill: #334155 !important;
+			}
+
+			&:last-child .Tabs-tab::after {
+				background-color: #334155 !important;
+				opacity: 1 !important;
+			}
+		}
+	}
+
+	.active {
+		svg path {
+			fill: #1e293b !important;
+		}
+
+		.Tabs-tab {
+			background: #1e293b !important;
+			color: #ffffff;
+		}
+
+		&.Tabs-tab-container:last-child .Tabs-tab::after {
+			background-color: #1e293b !important;
+			opacity: 1 !important;
 		}
 	}
 }

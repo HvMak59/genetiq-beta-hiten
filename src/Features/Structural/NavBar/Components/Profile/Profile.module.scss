@@ -1,14 +1,14 @@
 .notification-button {
 	display: flex;
-	width: 36px;
-	height: 36px;
+	width: 40px;
+	height: 40px;
 	padding: 8px;
 	justify-content: center;
 	align-items: center;
 
 	border-radius: 99px;
-	border: 1px solid #fff;
-	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--profile-btn-border, #fff);
+	background: var(--profile-btn-bg, rgba(255, 255, 255, 0.04));
 	backdrop-filter: blur(1px);
 
 	.badge {
@@ -18,7 +18,16 @@
 		top: 5px;
 		width: 8px;
 		height: 8px;
-		background-color: #fe303b;
-		border: 1px solid #fff;
+		background-color: var(--profile-badge-bg, #fe303b);
+		border: 1px solid var(--profile-badge-border, #fff);
+	}
+}
+
+:global(body.dark-theme) {
+	.notification-button {
+		svg path {
+			stroke: var(--profile-icon-color, #ffffff);
+			fill: var(--profile-icon-color, #ffffff);
+		}
 	}
 }

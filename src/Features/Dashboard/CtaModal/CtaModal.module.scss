@@ -157,3 +157,33 @@
 	top: -5%;
 	left: 0;
 }
+
+:global(body.dark-theme) {
+	.CtaModal-container {
+		background: #1e293b;
+		border-color: rgba(255, 255, 255, 0.1);
+	}
+	.CtaModal-number {
+		color: #f8fafc;
+	}
+	.CtaModal-title, .CtaModal-description {
+		color: #cbd5e1;
+	}
+	.CtaModal-button {
+		background: rgba(59, 141, 245, 0.2);
+		&:hover {
+			border-color: #3b8df5;
+		}
+	}
+	.CtaModal-button-text {
+		color: #93c5fd;
+	}
+	.CtaModal-cart-container svg path {
+		fill: #93c5fd;
+	}
+	.CtaModal-cross-container {
+		svg path {
+			stroke: #cbd5e1;
+		}
+	}
+}

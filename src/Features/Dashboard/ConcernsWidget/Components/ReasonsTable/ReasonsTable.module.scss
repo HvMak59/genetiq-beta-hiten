@@ -65,6 +65,15 @@
 	animation: fade 1s ease forwards;
 }
 
+:global(body.dark-theme) {
+	.ReasonsTable-title {
+		color: #94a3b8;
+	}
+	.ReasonsTable-more-text {
+		color: #3b8df5;
+	}
+}
+
 @keyframes fade {
 	0% {
 		opacity: 0;

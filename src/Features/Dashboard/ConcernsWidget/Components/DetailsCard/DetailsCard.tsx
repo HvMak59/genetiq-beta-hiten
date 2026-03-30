@@ -3,6 +3,7 @@ import { Detail } from "../../helpers/detailedSystemConcerns";
 import styles from "./DetailsCard.module.scss";
 import Check from "@assets/ConcernsWidget/Check.svg?react";
 import Question from "@assets/ConcernsWidget/Question.svg?react";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface DetailsCardProps {
 	detail: Detail;
@@ -15,6 +16,40 @@ export const DetailsCard: React.FC<DetailsCardProps> = ({
 	detailIndex,
 	setDetailIndex,
 }) => {
+	const { t } = useLanguage();
+
+	const getTranslatedTitle = (title: string) => {
+		const map: Record<string, string> = {
+			"Atrial Fibrillation": t("risk.atrialFibrillation"),
+			Stroke: t("risk.stroke"),
+			"Coronary Artery Disease": t("risk.coronaryArteryDisease"),
+			Hypertension: t("risk.hypertension"),
+			"Chronic Kidney Disease": t("risk.chronicKidneyDisease"),
+			Obesity: t("risk.obesity"),
+			"Heart Failure": t("risk.heartFailure"),
+		};
+		return map[title] || title;
+	};
+
+	const getTranslatedStatus = (status: string) => {
+		const map: Record<string, string> = {
+			High: t("common.high"),
+			Medium: t("common.medium"),
+			Low: t("common.low"),
+		};
+		return map[status] || status;
+	};
+
+	const getTranslatedFactor = (factor: string) => {
+		const map: Record<string, string> = {
+			"High cholesterol": t("common.highCholesterol"),
+			"High Cholesterol level": t("common.highCholesterolLevel"),
+			"Other influencing factors": t("common.otherFactors"),
+			"High heart rate level": t("common.highHeartRateLevel"),
+		};
+		return map[factor] || factor;
+	};
+
 	return (
 		<div
 			className={`${styles["DetailsCard-card"]} ${detail.id === detailIndex && styles["DetailsCard-card-active"]}`}
@@ -32,7 +67,7 @@ export const DetailsCard: React.FC<DetailsCardProps> = ({
 				>
 					<div className={styles["DetailsCard-status-exclamation"]}>!</div>
 					<div className={styles["DetailsCard-status-text"]}>
-						{detail.status}
+						{getTranslatedStatus(detail.status)}
 					</div>
 				</div>
 				<label className={styles["DetailsCard-checkbox-container"]}>
@@ -48,7 +83,7 @@ export const DetailsCard: React.FC<DetailsCardProps> = ({
 				</label>
 			</div>
 			<div className={styles["DetailsCard-body"]}>
-				<div className={styles["DetailsCard-body-title"]}>{detail.title}</div>
+				<div className={styles["DetailsCard-body-title"]}>{getTranslatedTitle(detail.title)}</div>
 				<div className={styles["DetailsCard-body-description"]}>
 					<>
 						<span
@@ -60,10 +95,14 @@ export const DetailsCard: React.FC<DetailsCardProps> = ({
 										: styles["DetailsCard-highlight-green"]
 							}`}
 						>
-							{detail.factors[0]}
+							{getTranslatedFactor(detail.factors[0])}
 						</span>
 						{detail.factors.length > 1 && (
-							<span> level and other {detail.factors.length - 1} factors</span>
+							<span>
+								{" "}
+								{t("common.levelAndOther")} {detail.factors.length - 1}{" "}
+								{t("common.factors")}
+							</span>
 						)}
 					</>
 				</div>

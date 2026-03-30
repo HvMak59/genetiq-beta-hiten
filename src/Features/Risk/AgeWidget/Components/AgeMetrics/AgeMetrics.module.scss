@@ -14,17 +14,6 @@
 	animation: flowOut 2s ease forwards;
 }
 
-// @keyframes flowOut {
-// 	0% {
-// 		transform: scale(0.9);
-// 		opacity: 0;
-// 	}
-// 	100% {
-// 		transform: scale(1);
-// 		opacity: 1;
-// 	}
-// }
-
 .AgeMetrics-shape,
 .AgeMetrics-shape-rotated {
 	width: 100%;
@@ -119,4 +108,35 @@
 	flex-direction: row;
 	align-items: center;
 	gap: 16px;
+}
+
+:global(body.dark-theme) {
+
+	.AgeMetrics-content,
+	.AgeMetrics-content-rotated {
+		color: #f1f5f9;
+	}
+
+	.AgeMetrics-content-title {
+		svg path {
+			fill: #94a3b8;
+		}
+	}
+
+	.AgeMetrics-content-units {
+		color: #cbd5e1;
+	}
+
+	.AgeMetrics-icon-container {
+		background-color: #334155;
+
+		svg path {
+			fill: #f1f5f9;
+		}
+	}
+
+	.AgeMetrics-shape,
+	.AgeMetrics-shape-rotated {
+		filter: brightness(0.8) contrast(1.2);
+	}
 }

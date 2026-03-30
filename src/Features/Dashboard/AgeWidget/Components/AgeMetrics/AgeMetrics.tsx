@@ -1,6 +1,7 @@
 import styles from "./AgeMetrics.module.scss";
 import Shape from "@assets/AgeWidget/Shape.svg?react";
 import Arrows from "@assets/AgeWidget/ConvergeArrowsIcon.svg?react";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface AgeMetricsProps {
 	ageData: {
@@ -10,19 +11,20 @@ interface AgeMetricsProps {
 }
 
 export const AgeMetrics: React.FC<AgeMetricsProps> = ({ ageData }) => {
+	const { t } = useLanguage();
 	return (
 		<div className={styles["AgeMetrics-age"]}>
 			<div className={styles["AgeMetrics-shape-container"]}>
 				<Shape className={styles["AgeMetrics-shape"]} />
 				<div className={styles["AgeMetrics-content"]}>
 					<div className={styles["AgeMetrics-content-title"]}>
-						Biological age
+						{t("common.biologicalAge")}
 					</div>
 					<div
 						className={`${styles["AgeMetrics-content-value"]} ${styles["AgeMetrics-border-green"]}`}
 					>
 						{ageData.biologicalAge}
-						<span className={styles["AgeMetrics-content-units"]}>yrs</span>
+						<span className={styles["AgeMetrics-content-units"]}>{t("common.yrs")}</span>
 					</div>
 				</div>
 			</div>
@@ -33,13 +35,13 @@ export const AgeMetrics: React.FC<AgeMetricsProps> = ({ ageData }) => {
 				<Shape className={styles["AgeMetrics-shape-rotated"]} />
 				<div className={styles["AgeMetrics-content-rotated"]}>
 					<div className={styles["AgeMetrics-content-title"]}>
-						Chronological age
+						{t("common.chronologicalAge")}
 					</div>
 					<div
 						className={`${styles["AgeMetrics-content-value"]} ${styles["AgeMetrics-border-blue"]}`}
 					>
 						{ageData.chronoAge}
-						<span className={styles["AgeMetrics-content-units"]}>yrs</span>
+						<span className={styles["AgeMetrics-content-units"]}>{t("common.yrs")}</span>
 					</div>
 				</div>
 			</div>

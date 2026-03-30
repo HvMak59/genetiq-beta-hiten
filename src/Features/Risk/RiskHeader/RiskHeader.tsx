@@ -5,6 +5,7 @@ import Cardio from "@assets/RiskHeader/CardioLight.svg?react";
 import { useNavigate } from "react-router-dom";
 import React from "react";
 import { RiskChart } from "../RiskChart/RiskChart";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 interface RiskHeaderProps {
 	title: string;
@@ -13,6 +14,7 @@ interface RiskHeaderProps {
 
 const RiskHeader: React.FC<RiskHeaderProps> = ({ title, descriptions }) => {
 	const navigate = useNavigate();
+	const { t, tItem } = useLanguage();
 	const NavigateSystem = (system: string) => {
 		navigate(`/dashboard/${system}`);
 	};
@@ -43,11 +45,11 @@ const RiskHeader: React.FC<RiskHeaderProps> = ({ title, descriptions }) => {
 						onClick={() => NavigateSystem("cardiovascular")}
 						className={styles["breadcrumb"]}
 					>
-						/ Cardiovascular Disease
+						/ {t("common.cardiovascularDisease")}
 					</span>
 
 					<span className={styles["breadcrumb-sub-item"]}>
-						/ Concern report
+						/ {t("common.concernReport")}
 					</span>
 				</nav>
 				<h2 className={styles["RiskHeader-layout-title-p"]}>{title}</h2>
@@ -57,24 +59,25 @@ const RiskHeader: React.FC<RiskHeaderProps> = ({ title, descriptions }) => {
 					<div style={{ paddingRight: "4px", display: "flex", height: 16 }}>
 						<Grid style={{ padding: 2 }} />
 					</div>
-					<p className={styles["RiskHeader-category-p"]}>Category</p>
+					<p className={styles["RiskHeader-category-p"]}>{t("common.category")}</p>
 					<p className={styles["RiskHeader-category-val-p"]}>
-						Cardiovascular disorders
+						{t("common.cardiovascularDisorders")}
 					</p>
 				</div>
 				<div className={styles["RiskHeader-wrapper"]}>
 					<div style={{ paddingRight: "4px", display: "flex" }}>
 						<Cardio style={{ padding: 2 }} />
 					</div>
-					<p className={styles["RiskHeader-category-p"]}>Key organs</p>
-					<p className={styles["RiskHeader-category-val-p"]}>Heart</p>
+					<p className={styles["RiskHeader-category-p"]}>{t("common.keyOrgans")}</p>
+					<p className={styles["RiskHeader-category-val-p"]}>{t("common.heart")}</p>
 				</div>
 			</div>
 			<div className={styles["RiskHeader-content"]}>
-				{descriptions?.map((desc) => (
-					<div className={styles["RiskHeader-description-p"]}>{desc}</div>
+				{descriptions?.map((desc, idx) => (
+					<div key={idx} className={styles["RiskHeader-description-p"]}>{tItem(desc)}</div>
 				))}
 			</div>
+
 			<RiskChart />
 		</div>
 	);

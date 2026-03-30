@@ -6,6 +6,7 @@ import Shape from "@assets/PlanWidget/Shape.svg?react";
 import QuestionMark from "@assets/PlanWidget/QuestionMark.svg?react";
 import Document from "@assets/PlanWidget/Document.svg?react";
 import doctor from "@assets/PlanWidget/doctor.png";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 type PlanAggregateProps = {
 	section: PlanSection;
@@ -18,6 +19,7 @@ export const PlanAggregate = ({
 	setActiveTab,
 	backgroundColor,
 }: PlanAggregateProps) => {
+	const { t, tItem } = useLanguage();
 	const groupedData = section.data.reduce(
 		(acc: { [key: string]: PlanItem[] }, item: PlanItem) => {
 			const group = item.group || "default";
@@ -30,13 +32,23 @@ export const PlanAggregate = ({
 		{},
 	);
 
+	const getTranslatedGroupTitle = (title: string) => {
+		const map: Record<string, string> = {
+			"Action Plan": t("common.actionPlan"),
+			"Follow-up Care": t("common.followUpCare"),
+			"Supplements": t("common.supplements"),
+			"Lifestyle": t("common.lifestyle"),
+		};
+		return map[title] || title;
+	};
+
 	return (
 		<div className={styles["PlanAggregate-container"]}>
 			<div
 				className={`${styles["PlanAggregate-table"]} ${backgroundColor === "blue" && styles["PlanAggregate-table-blue"]}`}
 			>
 				<div className={styles["PlanAggregate-note"]}>
-					Recommended next steps based on your health data:
+					{t("common.recommendedNextSteps")}
 				</div>
 				{Object.keys(groupedData)
 					.slice(0, 3)
@@ -47,7 +59,7 @@ export const PlanAggregate = ({
 									{groupedData[groupKey].length}
 								</div>
 								<div className={styles["PlanAggregate-section-title"]}>
-									{groupKey}
+									{getTranslatedGroupTitle(groupKey)}
 								</div>
 								<button
 									className={styles["PlanAggregate-section-arrow"]}
@@ -68,19 +80,19 @@ export const PlanAggregate = ({
 											/>
 										</div>
 										<div className={styles["PlanAggregate-row-name"]}>
-											{item.name}
+											{tItem(item.name)}
 										</div>
 										<div className={styles["PlanAggregate-row-type"]}>
-											Activity
+											{t("common.activity")}
 										</div>
 										<div className={styles["PlanAggregate-buttons"]}>
 											<div className={styles["PlanAggregate-why"]}>
-												<p>Why</p>
+												<p>{t("common.why")}</p>
 												<QuestionMark />
 											</div>
 
 											<button className={styles["PlanAggregate-cart"]}>
-												<p>Add to Cart</p>
+												<p>{t("common.addToCart")}</p>
 												<Document />
 											</button>
 										</div>
@@ -91,23 +103,22 @@ export const PlanAggregate = ({
 					))}
 			</div>
 
-			<div className={styles["PlanAggregate-or"]}>OR</div>
+			<div className={styles["PlanAggregate-or"]}>{t("common.or")}</div>
 			<div className={styles["PlanAggregate-cta"]}>
 				<div className={styles["PlanAggregate-cta-icon-container"]}>
 					<img src={doctor} alt='Doctor icon' />
 				</div>
 				<div className={styles["PlanAggregate-cta-body"]}>
 					<div className={styles["PlanAggregate-cta-title"]}>
-						Check-in with our Physician first
+						{t("common.checkInWithPhysician")}
 						<Shape className={styles["PlanAggregate-cta-shape"]} />
 					</div>
 					<div className={styles["PlanAggregate-cta-desc"]}>
-						Consult our specialist if you are not sure or concerned about your
-						results.
+						{t("common.consultSpecialist")}
 					</div>
 				</div>
 				<button className={styles["PlanAggregate-cta-button"]}>
-					<p className={styles["PlanAggregate-cta-schedule"]}>Schedule Call</p>
+					<p className={styles["PlanAggregate-cta-schedule"]}>{t("common.scheduleCall")}</p>
 					<div className={styles["PlanAggregate-cta-schedule-icon"]}>
 						<Calendar />
 					</div>

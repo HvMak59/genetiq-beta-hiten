@@ -77,3 +77,19 @@
 		}
 	}
 }
+
+:global(body.dark-theme) {
+	.Symptoms-header-title {
+		color: #f1f5f9;
+	}
+	.Symptoms-header-desc {
+		color: #94a3b8;
+	}
+	.Symptoms-list-item {
+		color: #cbd5e1;
+		border-color: rgba(255, 255, 255, 0.1) !important;
+		&::after {
+			border-color: #475569;
+		}
+	}
+}

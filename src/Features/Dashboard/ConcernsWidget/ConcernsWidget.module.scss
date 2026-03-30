@@ -195,3 +195,20 @@
 		transition: all 0.3s ease;
 	}
 }
+
+:global(body.dark-theme) {
+	.ConcernWidget-tab {
+		background-color: #0b101a !important;
+		color: #e2e8f0;
+	}
+	.ConcernWidget-slope path {
+		fill: #0b101a !important;
+	}
+	.ConcernWidget-content {
+		background-color: #1e293b !important;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+	.ConcernWidget-more-text {
+		color: #93c5fd;
+	}
+}

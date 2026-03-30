@@ -143,8 +143,16 @@
 	line-height: 14px;
 }
 
-.ConcernsCard-highlight-red {
+.DetailsCard-highlight-red {
 	color: rgba(204, 64, 71, 1);
+}
+
+.DetailsCard-highlight-orange {
+	color: rgba(255, 135, 24, 1);
+}
+
+.DetailsCard-highlight-green {
+	color: rgb(108, 202, 108);
 }
 
 .DetailsCard-checkbox-container {
@@ -212,4 +220,44 @@
 	right: 0;
 	height: 16px;
 	width: 16px;
+}
+
+:global(body.dark-theme) {
+	.DetailsCard-card {
+		background: linear-gradient(293deg, rgba(30, 41, 59, 0.7) 0.1%, #1e293b 100%) !important;
+		border-color: rgba(255, 255, 255, 0.1) !important;
+
+		&-active {
+			border-color: #3b8df5 !important;
+			box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4);
+		}
+	}
+
+	.DetailsCard-status {
+		background-color: #334155 !important;
+		&::after {
+			background: none;
+			border: 1px solid rgba(255, 255, 255, 0.2);
+		}
+	}
+
+	.DetailsCard-status-text {
+		color: #f1f5f9;
+	}
+
+	.DetailsCard-body-title {
+		color: #e2e8f0;
+	}
+
+	.DetailsCard-body-description {
+		color: #cbd5e1;
+	}
+
+	.DetailsCard-question-container {
+		background: linear-gradient(270deg, #1e293b 0%, rgba(30, 41, 59, 0) 90%);
+	}
+
+	.DetailsCard-custom-checkbox {
+		border-color: rgba(255, 255, 255, 0.2);
+	}
 }

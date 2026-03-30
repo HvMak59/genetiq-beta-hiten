@@ -1,5 +1,6 @@
 import styles from "./Tabs.module.scss";
 import Slope from "@assets/PlanWidget/Slope.svg?react";
+import { useLanguage } from "@/App/I18n/LanguageContext";
 
 type Section = {
 	title: string;
@@ -12,6 +13,18 @@ type TabsProps = {
 };
 
 export const Tabs = ({ sections, activeTab, setActiveTab }: TabsProps) => {
+	const { t } = useLanguage();
+
+	const getTranslatedTitle = (title: string) => {
+		const map: Record<string, string> = {
+			"Action Plan": t("common.actionPlan"),
+			"Follow-up Care": t("common.followUpCare"),
+			"Supplements": t("common.supplements"),
+			"Lifestyle": t("common.lifestyle"),
+		};
+		return map[title] || title;
+	};
+
 	return (
 		<div className={styles["Tabs-container"]}>
 			{sections.map((section, index) => (
@@ -23,7 +36,7 @@ export const Tabs = ({ sections, activeTab, setActiveTab }: TabsProps) => {
 					<div className={styles["Tabs-slope-container"]}>
 						<Slope className={styles["Tabs-slope"]} />
 					</div>
-					<div className={styles["Tabs-tab"]}>{section.title}</div>
+					<div className={styles["Tabs-tab"]}>{getTranslatedTitle(section.title)}</div>
 				</div>
 			))}
 		</div>

@@ -180,25 +180,22 @@
 
 .ReasonRow-status {
 	display: flex;
-	gap: 4px;
+	align-items: center;
+	justify-content: center;
 	width: fit-content;
-	max-height: 20px;
-	padding: 4px 8px 4px 6px;
+	min-width: 80px;
+	padding: 4px 10px;
 	border-radius: 100px;
 	border: 1px solid rgba(148, 178, 236, 0.6);
-
-	display: -webkit-box;
-	max-width: 96px;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 1;
-	overflow: hidden;
+	
 	color: #cc4047;
 	text-align: center;
-	text-overflow: ellipsis;
+	word-break: normal;
+	overflow-wrap: break-word;
 
-	font-size: 12px;
+	font-size: 11px;
 	font-weight: 400;
-	line-height: 14px;
+	line-height: 12px;
 
 	&-red {
 		color: #cc4047;
@@ -213,7 +210,9 @@
 	}
 }
 
+
 .ReasonRow-date {
+
 	flex: 1 0 0;
 	color: rgba(81, 89, 103, 1);
 	text-align: right;
@@ -235,5 +234,42 @@
 		transition: all 0.3s ease;
 		max-height: 100px;
 		border-radius: 2px;
+	}
+}
+
+:global(body.dark-theme) {
+	.ReasonRow-container {
+		background: #1e293b !important;
+		border-color: rgba(255, 255, 255, 0.1);
+		&:hover {
+			background: #334155 !important;
+		}
+		&::after {
+			border-color: #475569;
+		}
+	}
+	.ReasonRow-title {
+		color: #f1f5f9;
+	}
+	.ReasonRow-value-number {
+		color: #f1f5f9;
+	}
+	.ReasonRow-status {
+		border-color: rgba(255, 255, 255, 0.1);
+		&-green {
+			color: #4ade80;
+		}
+		&-orange {
+			color: #fb923c;
+		}
+		&-red {
+			color: #f87171;
+		}
+	}
+	.ReasonRow-date {
+		color: #94a3b8;
+	}
+	.ReasonRow-thumb {
+		background: #64748b;
 	}
 }

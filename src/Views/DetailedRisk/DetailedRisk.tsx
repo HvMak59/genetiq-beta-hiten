@@ -13,6 +13,8 @@ import { ReasonsTable } from "@/Features/Risk/ReasonsTable/ReasonsTable";
 import Logo from "@assets/General/IconGenetiq.svg?react";
 import { Symptoms } from "@/Features/Risk/Symptoms/Symptoms";
 
+import { useLanguage } from "@/App/I18n/LanguageContext";
+
 function toTitleCase(str: string): string {
 	return str
 		.split(" ")
@@ -23,13 +25,32 @@ function toTitleCase(str: string): string {
 }
 
 const DetailedRisk = () => {
+	const { t, tItem } = useLanguage();
 	const { systemName, riskName } = useParams();
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 
-	const formattedName = riskName ? toTitleCase(riskName) : "";
+	const getFormattedName = (name: string | undefined) => {
+		if (!name) return "";
+		const titleCaseName = toTitleCase(name);
+		
+		// Map param name to translation key
+		const translationMap: Record<string, string> = {
+			"Stroke": t("risk.stroke"),
+			"Atrial Fibrillation": t("risk.atrialFibrillation"),
+			"Coronary Artery Disease": t("risk.coronaryArteryDisease"),
+			"Hypertension": t("risk.hypertension"),
+			"Chronic Kidney Disease": t("risk.chronicKidneyDisease"),
+			"Obesity": t("risk.obesity"),
+		};
+
+		return translationMap[titleCaseName] || titleCaseName;
+	};
+
+	const formattedNameForDisplay = getFormattedName(riskName);
+	const formattedNameForData = riskName ? toTitleCase(riskName) : "";
 
 	const selectedDetail = detailedSystemConcerns[0].details.find(
-		(detail) => detail.title === formattedName,
+		(detail) => detail.title === formattedNameForData,
 	);
 
 	const handleIframeLoad = () => {
@@ -56,26 +77,24 @@ const DetailedRisk = () => {
 						className={`${styles["DetailerRisk-stats"]} ${styles["DetailerRisk-animate"]}`}
 					>
 						<RiskHeader
-							title={formattedName}
+							title={formattedNameForDisplay}
 							descriptions={selectedConcern?.description}
 						/>
-						<RiskStatus status={selectedConcern!.status} />
+						<RiskStatus status={selectedConcern!.status} riskName={formattedNameForDisplay} />
+
 						<div className={styles["DetailerRisk-age"]}>
 							<div className={styles["DetailerRisk-age-content"]}>
 								<div className={styles["DetailerRisk-age-content-title"]}>
-									What your age tells about your health
+									{t("common.whatYourAgeTells")}
 								</div>
 								<div className={styles["DetailerRisk-age-content-desc"]}>
-									A younger cardiovascular age can indicate better heart health
-									and potentially lower your risk of complications from AFib,
-									making it essential to focus on heart health measures tailored
-									to your condition.
+									{t("common.youngerAgeDesc")}
 								</div>
 							</div>
 							{/* <AgeWidget /> remove for now */}
 						</div>
 						<Symptoms
-							description={selectedConcern!.symptoms?.description}
+							description={tItem(selectedConcern!.symptoms?.description || "")}
 							symptomList={selectedConcern!.symptoms?.symptomsList}
 						/>
 						<ReasonsTable
@@ -83,7 +102,7 @@ const DetailedRisk = () => {
 							symptoms={selectedConcern!.symptoms}
 						/>
 						<div className={styles["DetailerRisk-plan"]}>
-							<div className={styles["title"]}>What you can do</div>
+							<div className={styles["title"]}>{t("common.whatYouCanDo")}</div>
 							<PlanWidget
 								backgroundColor='blue'
 								planData={
